@@ -33,7 +33,7 @@ def main():
     chunks.mkdir(exist_ok=True)
     public = {}
     for file in sorted(args.dist.rglob("*")):
-        if file.is_file() and (file.suffix in PUBLIC_EXTENSIONS or file == args.dist / "ads.txt"):
+        if file.is_file() and (file.suffix in PUBLIC_EXTENSIONS or file.relative_to(args.dist).as_posix() in {"ads.txt", "assets/gable-orchards/the-third-cup.zip"}):
             relative = file.relative_to(args.dist)
             if any(part.startswith(".") for part in relative.parts):
                 continue
