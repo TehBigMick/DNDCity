@@ -33,5 +33,12 @@
     "amount": 2400,
     "currency": "usd",
     "filename": "The_Highwater_Oath_Campaign_Pack.zip"
+  },
+  "ladder": {
+    "name": "The Ladder in the Pear",
+    "description": "A level 2 rooftop rescue in the Gable Orchards. Includes a DM guide, creature stats, VTT and printable maps, a quick reference and player handouts.",
+    "amount": 299,
+    "currency": "usd",
+    "filename": "The_Ladder_in_the_Pear_Adventure_Pack.zip"
   }
 }
