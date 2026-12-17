@@ -40,5 +40,12 @@
     "amount": 299,
     "currency": "usd",
     "filename": "The_Ladder_in_the_Pear_Adventure_Pack.zip"
+  },
+  "guests": {
+    "name": "Ten Uninvited Guests",
+    "description": "Ten original standalone 5e bosses, CR 2–15. Includes an 11-page printable PDF with a selection guide and an offline HTML bestiary. Digital ZIP download.",
+    "amount": 299,
+    "currency": "usd",
+    "filename": "Ten_Uninvited_Guests.zip"
   }
 }
