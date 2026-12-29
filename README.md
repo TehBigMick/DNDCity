@@ -14,7 +14,7 @@ Run `python3 -m http.server 8000 --directory dist` and open [the local storefron
 - Upload each file in `OUTPUT/chunks/` to the private KV namespace under its filename and bind the namespace as `FILES`. Bind the manifest's `public` and `paid` objects as `ASSET_MANIFEST` and `PACK_MANIFEST`, respectively.
 - Apply `deploy/orders.sql` to the D1 database before enabling checkout and bind the database as `ORDERS`. The Worker stores a hash of the Stripe session ID, the purchased SKU and the payment status.
 
-## Stripe checkout
+## Static asset releases\n\nThe production Worker uses an additional public manifest binding, `EXTRA_ASSET_MANIFEST`, and a higher-priority `TABLETOP_ASSET_MANIFEST` for the illustrated bestiary and full-size Third Cup battlemap. Each JSON binding must fit Cloudflare’s per-binding size limit. The Worker checks the tabletop overlay first, then the original public manifest, then the extra public manifest. Do not include paid pack assets in any public manifest. Deploy content-addressed KV chunks before switching a manifest, and verify download byte hashes before and after deployment. Preserve every existing checkout, order and secret binding. The live Worker has later production checkout changes than this repository’s original script; do not overwrite the production script wholesale from this checkout.\n\n## Stripe checkout
 
 Use one-off prices from `deploy/catalogue.json`. Each Stripe Payment Link redirects buyers to `https://dndcity.com/order?session_id={CHECKOUT_SESSION_ID}` after checkout.
 

@@ -202,7 +202,7 @@ export default {
       }
       if (url.pathname === "/download" || url.pathname === "/order") return await order(request, url, env);
       const path = url.pathname === "/" ? "/index.html" : url.pathname;
-      const file = Object.hasOwn(env.ASSET_MANIFEST ?? {}, path) ? env.ASSET_MANIFEST[path] : null;
+      const file = env.TABLETOP_ASSET_MANIFEST?.[path] ?? env.ASSET_MANIFEST?.[path] ?? env.EXTRA_ASSET_MANIFEST?.[path];
       if (!file) return response(request.method === "HEAD" ? null : "Page not found", { status: 404 });
       return await fileResponse(request, env, file);
     } catch {
